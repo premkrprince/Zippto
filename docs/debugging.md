@@ -15,3 +15,7 @@ The independent CSV check first tried to parse `delivered_minutes` directly as a
 ## Refund IDs do not match delivered order IDs
 
 The brief describes refunds linked by `order_id`. The MySQL audit found 10,005 unique non-test refund IDs, with zero matching non-test delivered IDs across the 16 weeks. The CSV check agreed. Q2 and Q9 therefore aggregate refund amounts using each refund row's normalized city and recorded IST timestamp. The Q9 numerator is the refund GMV recorded in that time band. Original delivery time bands cannot be recovered by joining these IDs.
+
+## MySQL could not reopen the experiment temporary table
+
+Workbench returned Error 1137 when the experiment contrast query joined a summary to itself. Both branches traced back to the same session temporary table. The contrast now uses a window function to add the control estimate and variance to each metric group before selecting the free-delivery row. The weekly comparison uses the same method, partitioned by launch week.
