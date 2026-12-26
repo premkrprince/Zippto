@@ -11,3 +11,7 @@ The first verification query used separate subqueries for the raw, deduped, test
 ## Delivery minutes are decimal-formatted text
 
 The independent CSV check first tried to parse `delivered_minutes` directly as an integer and failed on `9.0`. Parsing the string as a decimal resolved the error. The SQL uses `DECIMAL` for both delivered and promised minutes before applying `delivered_minutes <= promised_minutes`.
+
+## Refund IDs do not match delivered order IDs
+
+The brief describes refunds linked by `order_id`. The MySQL audit found 10,005 unique non-test refund IDs, with zero matching non-test delivered IDs across the 16 weeks. The CSV check agreed. Q2 and Q9 therefore aggregate refund amounts using each refund row's normalized city and recorded IST timestamp. The Q9 numerator is the refund GMV recorded in that time band. Original delivery time bands cannot be recovered by joining these IDs.
