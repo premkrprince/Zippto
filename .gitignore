@@ -3,6 +3,7 @@
 /cost_sheet.json
 *.zip
 /workbench_scratch_backup.sql
+/experiment_assignment.local.sql
 
 # Local credentials and database files.
 .env
