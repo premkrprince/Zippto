@@ -1,0 +1,14 @@
+# Local competition data and archives.
+*.csv
+/cost_sheet.json
+*.zip
+/workbench_scratch_backup.sql
+
+# Local credentials and database files.
+.env
+.env.*
+!.env.example
+secrets.toml
+*.db
+*.sqlite
+*.sqlite3
