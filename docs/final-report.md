@@ -349,3 +349,39 @@ SELECT
 FROM group_comparison
 ORDER BY experiment_group;
 ```
+
+## Bonus analyses
+
+### 1. Do early night users order more in the daytime?
+
+Among **24,015** customers with a delivered order in launch weeks 1–2 (28 Sep–11 Oct 2026 IST), `night_user` had at least one night order and `day_only` had daytime orders only. The cohort audit found one row per active customer and zero invalid labels. Outcomes count daytime deliveries in weeks 3–8 (12 Oct–22 Nov), with zero-order customers retained in each denominator.
+
+| Early cohort | Customers | Later day orders | Zero later day orders | Day orders per customer | Any later day order |
+|---|---:|---:|---:|---:|---:|
+| Day only | 18,782 | 62,169 | 2,060 | 3.3100 | 89.03% |
+| Night user | 5,233 | 13,566 | 975 | 2.5924 | 81.37% |
+
+Early night users placed **21.7% fewer** later daytime orders per customer than early day-only users. Customers chose when to order, so the comparison describes customer behavior. It cannot establish whether using night delivery changed daytime ordering. [Cohort SQL](../sql/10_bonus_daytime_ordering.sql)
+
+### 2. Four-week night demand forecast
+
+The daily series contains **29,343** delivered night orders across **56 nights** and four cities, from 28 Sep to 22 Nov 2026 IST. It counts deliveries placed from midnight until 04:00 IST, using a date calendar to retain zero-order nights.
+
+Both models trained on **12 Oct–8 Nov** and predicted **9–22 Nov** without using actual orders from those 14 nights. The simpler model had the lower error.
+
+| Model | Mean absolute error per night | Weighted absolute percentage error | Mean forecast bias per night |
+|---|---:|---:|---:|
+| Flat 28-night average | **17.09 orders** | **3.37%** | +11.29 orders |
+| Average of the four matching weekdays | 18.29 orders | 3.60% | +11.29 orders |
+
+Refitting the selected model on **26 Oct–22 Nov** gives **14,280 ÷ 28 = 510 orders per night**. A seven-night week therefore projects to **3,570 orders**.
+
+| Forecast week (IST) | Delivered night orders |
+|---|---:|
+| 23–29 Nov 2026 | 3,570 |
+| 30 Nov–6 Dec 2026 | 3,570 |
+| 7–13 Dec 2026 | 3,570 |
+| 14–20 Dec 2026 | 3,570 |
+| **Total** | **14,280** |
+
+This forecast is relative to the dataset cutoff on 22 Nov. It assumes comparable coverage and pricing. The backtest covers two weeks, and both models overpredicted on average. The four-week forecast is a planning estimate for delivered volume, with no holiday, trend or policy adjustments. [Forecast SQL](../sql/11_bonus_night_demand_forecast.sql)
