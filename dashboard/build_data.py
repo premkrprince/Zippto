@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LAUNCH = date(2026, 9, 28)
 LAST_NIGHT = date(2026, 11, 22)
 NIGHT = "00:00–04:00 · Night"
+DAY = "Day"
 BANDS = (NIGHT, "04:00–06:00", "06:00–22:00", "22:00–00:00")
 ALL = "All"
 CITIES = {
@@ -56,7 +57,8 @@ def hour_band(hour):
 
 def filter_keys(city, band, week, group):
     group_options = (ALL, group) if group is not None else (ALL,)
-    return product((ALL, city), (ALL, band), (ALL, week), group_options)
+    band_options = (ALL, band) if band == NIGHT else (ALL, DAY, band)
+    return product((ALL, city), band_options, (ALL, week), group_options)
 
 
 def launch_week(day):
