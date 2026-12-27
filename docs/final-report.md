@@ -385,3 +385,9 @@ Refitting the selected model on **26 Oct–22 Nov** gives **14,280 ÷ 28 = 510 o
 | **Total** | **14,280** |
 
 This forecast is relative to the dataset cutoff on 22 Nov. It assumes comparable coverage and pricing. The backtest covers two weeks, and both models overpredicted on average. The four-week forecast is a planning estimate for delivered volume, with no holiday, trend or policy adjustments. [Forecast SQL](../sql/11_bonus_night_demand_forecast.sql)
+
+### 3. Ask the data
+
+The dashboard chat looks up its six verified metrics. City, IST time band, launch week and experiment group named in a question override the corresponding page filters. Each answer displays its filters, metric definition and data source.
+
+**Example.** “What was Hyderabad night margin?” returns **−₹52.14 per delivered order**. Questions outside the supported metrics and filters receive guidance on what to ask. [Open the live dashboard](https://prem-zippto-night-owl.streamlit.app/)
